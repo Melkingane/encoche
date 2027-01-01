@@ -33,8 +33,8 @@ h3 { font-size: 1.125rem; line-height: 1.35; }
 .hero { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; padding-top: 40px; padding-bottom: 72px; }
 .lead { margin: 20px 0 28px; font-size: 1.1875rem; line-height: 1.5; }
 .button { display: inline-block; padding: 14px 24px; border-radius: 12px; background: var(--amber); color: var(--frame); font-weight: 700; text-decoration: none; }
-.button:active { background: var(--amber-deep); }
 .button:hover { background: var(--amber-pale); }
+.button:active { background: var(--amber-deep); }
 .note { margin-top: 16px; font-size: .9375rem; line-height: 1.5; color: var(--note); }
 
 /* The top of a MacBook screen. The island has the sizes of the app. */
@@ -67,9 +67,9 @@ h3 { font-size: 1.125rem; line-height: 1.35; }
 .island .pick { width: 32px; height: 32px; border-radius: 9px; } .pick[aria-pressed=true] { background: var(--picked); }
 .fader input { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; margin: 0; background: none; cursor: pointer; touch-action: pan-y; }
 .fader input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(var(--app) 0 0) 0 / var(--v) 100% no-repeat var(--key); }
-.fader input::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 8px; opacity: 0; }
+.fader input::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 8px; background: none; }
 .fader input::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(var(--app) 0 0) 0 / var(--v) 100% no-repeat var(--key); }
-.fader input::-moz-range-thumb { width: 1px; height: 8px; border: 0; opacity: 0; }
+.fader input::-moz-range-thumb { width: 1px; height: 8px; border: 0; background: none; }
 .island .mute { width: 36px; height: 32px; justify-items: end; color: var(--quiet); font-size: .75rem; } .mute.off { color: var(--white); }
 .clocks { padding: 8px 0 20px; }
 .clocks > div { display: flex; align-items: center; gap: 8px; }
@@ -84,7 +84,7 @@ section { padding: 72px 0; }
 section + section { border-top: 1px solid var(--line); }
 section p { max-width: 64ch; }
 p + p { margin-top: 14px; }
-.gestures { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 56px; margin: 32px 0 36px; }
+.gestures { display: grid; gap: 24px; }
 .gestures dt { font-weight: 700; }
 .gestures dd { margin: 2px 0 0; color: var(--soft); }
 .steps { list-style: none; padding: 0; margin: 36px 0 32px; counter-reset: s; display: grid; gap: 30px; }
@@ -99,13 +99,12 @@ p + p { margin-top: 14px; }
 .know { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px; margin-top: 30px; }
 .know p { margin-top: 6px; }
 .figure { width: 100%; --hairline-plate: var(--paper); --hairline-hi: var(--ink); --hairline-edge: var(--soft); --hairline-mid: var(--steel); --hairline-lo: var(--side); --hairline-stroke: 1.3; }
-.touch { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; align-items: center; }
 .figure { touch-action: pan-y; }
-.mix { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; align-items: center; }
+.mix { display: grid; margin-top: 32px; grid-template-columns: 7fr 5fr; gap: 24px 56px; align-items: center; }
 .players { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; margin-top: 30px; align-items: start; }
 .players h3 { margin-bottom: 6px; }
-.risk { padding: 20px 24px; border-radius: 14px; background: var(--tint); margin-top: 18px; }
-#volumes { margin: -32px 0 -24px; }
+.risk { padding: 20px 24px; border-radius: 14px; background: var(--tint); max-width: 72ch; margin-top: 32px; }
+#volumes { margin: -40px 0 -32px; }
 #volumes .foot path { fill: var(--frame); } #volumes .foot .crease { stroke: var(--soft); }
 #volumes .app0 path { fill: var(--music-dark); } #volumes .app0 .top { fill: var(--music-pale); }
 #volumes .app1 path { fill: var(--web-dark); } #volumes .app1 .top { fill: var(--web-pale); }
@@ -118,7 +117,7 @@ p + p { margin-top: 14px; }
 #tiroir .pad { fill: var(--amber); stroke: none; } #tiroir .dot { display: none; }
 footer.wrap { padding-top: 40px; padding-bottom: 56px; }
 @media (max-width: 860px) {
-  .hero, .players, .gestures, .know, .mix { grid-template-columns: 1fr; }
+  .hero, .players, .know, .mix { grid-template-columns: 1fr; }
   #volumes { max-width: 380px; margin: -32px auto -24px; }
   .hero { gap: 40px; padding-top: 24px; padding-bottom: 48px; }
   section { padding: 52px 0; }
@@ -135,7 +134,7 @@ footer.wrap { padding-top: 40px; padding-bottom: 56px; }
   <div class="hero">
     <div>
       <h1>Règle le son depuis l’encoche</h1>
-      <p class="lead">Passe la souris dessus : volume de chaque app, musique et chrono.</p>
+      <p class="lead">Passe la souris dessus pour régler chaque app ou lancer un chrono.</p>
       <a class="button" href="Encoche.zip" download>Télécharger Encoche</a>
       <p class="note">Version de test, sans garantie. Mac à puce Apple, macOS 14.2 ou plus récent, 600 Ko. macOS bloque la première ouverture : <a href="#installer">suis le guide</a>.</p>
     </div>
@@ -170,18 +169,13 @@ footer.wrap { padding-top: 40px; padding-bottom: 56px; }
   <section>
     <div class="wrap">
       <h2>Ce qu’elle fait</h2>
-      <dl class="gestures">
-        <div><dt>Le volume de chaque app</dt><dd>Une barre par app qui joue du son. Le haut-parleur à droite la coupe.</dd></div>
-        <div><dt>Ce qui joue</dt><dd>Titre, temps, pause, suivant et précédent.</dd></div>
-        <div><dt>L’icône d’une app</dt><dd>Un clic affiche ce qu’elle joue, un deuxième t’y emmène.</dd></div>
-        <div><dt>Chrono et minuteur</dt><dd>Clique en haut de l’encoche. Le temps reste visible une fois refermée.</dd></div>
-      </dl>
       <div class="mix">
         <div class="figure" id="volumes" role="img" aria-label="Trois colonnes de couleur, une par app. Celle qu’on touche change de hauteur, les autres ne bougent pas."></div>
-        <div>
-          <p>Ta vidéo est trop forte ? Baisse-la sans toucher à la musique.</p>
-          <p>Encoche retient tes réglages. Pour la couper, clique sur son icône en haut à droite de l’écran, puis sur « Activé » : les apps retrouvent leur volume normal, sauf Spotify, qui garde le sien.</p>
-        </div>
+        <dl class="gestures">
+          <div><dt>Le volume de chaque app</dt><dd>Baisse une vidéo sans toucher à la musique. Tes réglages sont gardés.</dd></div>
+          <div><dt>Ce qui joue</dt><dd>Mets en pause ou change de morceau. Clique deux fois sur l’icône d’une app pour aller la voir.</dd></div>
+          <div><dt>Chrono et minuteur</dt><dd>Clique tout en haut de l’encoche. Le temps reste visible quand elle se referme.</dd></div>
+        </dl>
       </div>
     </div>
   </section>
@@ -192,14 +186,14 @@ footer.wrap { padding-top: 40px; padding-bottom: 56px; }
       <div class="players">
         <div>
           <h3>Spotify</h3>
-          <p>La barre règle le volume de Spotify lui-même. Elle marche donc aussi quand tu diffuses sur une enceinte : testé avec un Google Home.</p>
+          <p>La barre règle le volume de Spotify lui-même, y compris sur une enceinte. Je l’ai testé avec un Google Home.</p>
         </div>
         <div>
           <h3>Brave</h3>
-          <p>macOS envoie « pause » à la dernière app lancée. Si Spotify est passé devant ta vidéo, il faut un réglage de Brave : menu View, Developer, « Allow JavaScript from Apple Events » (en français, « Autoriser JavaScript dans les événements AppleScript »).</p>
-          <div class="risk"><h3>Ce réglage a un risque</h3><p>Brave le coupe par sécurité. Une fois activé, toute app autorisée à contrôler Brave peut lire tes pages ouvertes et agir dedans, même sur tes comptes connectés. Dans le doute, laisse-le coupé : le reste marche sans.</p></div>
+          <p>Pour mettre Brave en pause quand Spotify est passé devant, active « Allow JavaScript from Apple Events » dans View, Developer (en français, « Autoriser JavaScript dans les événements AppleScript »).</p>
         </div>
       </div>
+      <div class="risk"><h3>Ce réglage de Brave a un risque</h3><p>Toute app autorisée à contrôler Brave pourra lire tes pages ouvertes et agir dedans, même sur tes comptes connectés. Brave le coupe donc par sécurité. Dans le doute, n’y touche pas, le reste marche sans.</p></div>
     </div>
   </section>
 
@@ -208,15 +202,15 @@ footer.wrap { padding-top: 40px; padding-bottom: 56px; }
       <h2>Installer Encoche</h2>
       <ol class="steps">
         <li><div><h3>Télécharge le fichier</h3><p><a href="Encoche.zip" download>Encoche.zip</a>, à double-cliquer s’il ne s’ouvre pas tout seul.</p></div></li>
-        <li><div><h3>Glisse Encoche dans le dossier Applications</h3><p>Elle y sera facile à retrouver.</p><div class="figure" id="tiroir" role="img" aria-label="Encoche se range dans un tiroir, comme dans le dossier Applications."></div></div></li>
-        <li><div><h3>Ouvre Encoche une première fois</h3><p>macOS refuse. Clique sur « Terminé » (« Done »), surtout pas sur la corbeille. La capture vient de Bords, mon autre app : seul le nom change.</p><img src="blocage.png" width="517" height="466" loading="lazy" alt="Message de macOS en anglais : “Bords” Not Opened. Le bouton Done, à gauche, est entouré en jaune."></div></li>
-        <li><div><h3>Autorise l’app dans les réglages du Mac</h3><p>Réglages Système, « Confidentialité et sécurité », tout en bas : « Ouvrir quand même » (« Open Anyway »), puis ton mot de passe. Bouton disparu ? Rouvre Encoche.</p><img src="autoriser.png" width="952" height="346" loading="lazy" alt="Réglages de sécurité en anglais : “Bords” was blocked to protect your Mac. Le bouton Open Anyway, à droite, est entouré en jaune."></div></li>
-        <li><div><h3>Passe la souris sur l’encoche</h3><p>Clique sur « Autoriser » pour l’accès au son du Mac : sans lui, pas de volume par app. macOS demande aussi ton accord pour contrôler Spotify ou Brave.</p></div></li>
-        <li><div><h3>Garde-la au démarrage</h3><p>Encoche ne se lance pas toute seule. Ajoute-la dans Réglages Système, « Général », « Ouverture ».</p></div></li>
+        <li><div><h3>Glisse Encoche dans le dossier Applications</h3><div class="figure" id="tiroir" role="img" aria-label="Encoche se range dans un tiroir, comme dans le dossier Applications."></div></div></li>
+        <li><div><h3>Ouvre Encoche une première fois</h3><p>macOS refuse. Clique sur « Terminé » (« Done »), surtout pas sur la corbeille. La capture vient de Bords, mon autre app.</p><img src="blocage.png" width="517" height="466" loading="lazy" alt="Message de macOS en anglais : “Bords” Not Opened. Le bouton Done, à gauche, est entouré en jaune."></div></li>
+        <li><div><h3>Autorise l’app dans les réglages du Mac</h3><p>Réglages Système, « Confidentialité et sécurité », tout en bas : « Ouvrir quand même » (« Open Anyway »), puis ton mot de passe. Si le bouton a disparu, rouvre Encoche.</p><img src="autoriser.png" width="952" height="346" loading="lazy" alt="Réglages de sécurité en anglais : “Bords” was blocked to protect your Mac. Le bouton Open Anyway, à droite, est entouré en jaune."></div></li>
+        <li><div><h3>Passe la souris sur l’encoche</h3><p>Accepte l’accès au son du Mac, sinon le volume par app ne marche pas. macOS demande aussi ton accord pour contrôler Spotify ou Brave.</p></div></li>
+        <li><div><h3>Garde-la au démarrage</h3><p>Ajoute-la dans Réglages Système, « Général », « Ouverture ».</p></div></li>
       </ol>
       <div class="why">
         <h3>Pourquoi macOS bloque l’app</h3>
-        <p>Apple ne l’a pas vérifiée : il faut un compte développeur à 99 $ par an, et je n’en ai pas. Apple déconseille d’ouvrir ce genre d’app, alors ne le fais que si tu me fais confiance.</p>
+        <p>Pour qu’Apple la vérifie, il faut un compte à 99 $ par an, et je n’en ai pas. Apple déconseille d’ouvrir ce genre d’app. Ne le fais que si tu me fais confiance.</p>
       </div>
     </div>
   </section>
@@ -226,10 +220,10 @@ footer.wrap { padding-top: 40px; padding-bottom: 56px; }
       <h2>Avant de te lancer</h2>
       <div class="know">
         <div><h3>Testé sur un seul Mac</h3><p>Mon MacBook Air M2, sous macOS 26.5. Ne marche pas sur un Mac Intel.</p></div>
-        <div><h3>Ton Mac n’a pas d’encoche ?</h3><p>L’app en dessine une petite en haut de l’écran. Je n’ai pas pu l’essayer.</p></div>
+        <div><h3>Sur un Mac sans encoche</h3><p>L’app en dessine une petite en haut de l’écran. Je n’ai pas pu l’essayer.</p></div>
         <div><h3>Rien ne sort de ton Mac</h3><p>Le son passe par Encoche pour être baissé. Il n’est ni enregistré, ni envoyé.</p></div>
         <div><h3>Une mise à jour de macOS peut tout casser</h3><p>Encoche utilise des fonctions qu’Apple ne documente pas.</p></div>
-        <div><h3>Pour la désinstaller</h3><p>Quitte Encoche depuis son icône, puis mets l’app à la corbeille. Pense à couper le réglage de Brave si tu l’avais activé.</p></div>
+        <div><h3>Pour la couper ou l’enlever</h3><p>Décoche « Activé » dans son icône, en haut à droite de l’écran. Pour l’enlever, quitte-la puis mets-la à la corbeille. Recoupe aussi le réglage de Brave.</p></div>
       </div>
     </div>
   </section>
