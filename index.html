@@ -6,58 +6,54 @@
 <title>Encoche, un volume pour chaque app de ton Mac</title>
 <meta name="description" content="Une petite app pour MacBook. Passe la souris sur l’encoche pour régler le volume de chaque app, la musique et un minuteur.">
 <link rel="icon" href="icone.png">
-<link rel="preload" href="encode-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Hallmark · shape: a stack of screens · genre: playful · theme: custom · job: try · idea: "the type is as loud as the volume bar above it" · vibe: "loud, funny, exact, one black shape" · paper: oklch(81% 0.155 72) · accent: oklch(17% 0.01 72) · display: Encode Sans · body: Encode Sans · hero: working notch over a headline that follows its bars · nav: the two sides of the notch · footer: the body of the computer · imagery: the product · signature: drag a bar, its line gets louder · axes: mid/grotesk-heavy/chromatic-amber · posture: drenched, the wallpaper is the page · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 · weakest: R, one wallpaper per screen; kept one black shape and one family */
-/* Hallmark · waive 7b · .notch, .giant and .screen share #000 · the app is pure black so that it merges with the camera */
+/* Hallmark · shape: magazine page, then the screen across it · genre: editorial · theme: custom · job: try · idea: "a quiet page where the notch is the only black thing" · vibe: "calm, clear, fir green, printed" · paper: #f3f6f2 · accent: #1f5a41 · display: Newsreader · body: Albert Sans · hero: headline beside the action, MacBook screen below · nav: wordmark and one link · footer: limits and the action · imagery: the product · signature: a working notch in a wide screen · axes: light/roman-serif/chromatic-green · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: S, the demo carries the subject so it stays above the fold */
 /* Hallmark · waive 47b · .notch is a working rebuild, every control answers · a capture would show the owner's own music and real brands */
-@font-face { font-family: "Encode Sans"; src: url(encode-sans.woff2) format("woff2"); font-weight: 100 900; font-stretch: 75% 125%; font-display: swap; }
+@font-face { font-family: "Albert Sans"; src: url(albert.woff2) format("woff2"); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url(newsreader.woff2) format("woff2"); font-weight: 300 600; font-display: swap; }
 :root {
-  --color-amber: oklch(81% 0.155 72); --color-coral: oklch(74% 0.15 35); --color-mint: oklch(85% 0.09 165);
-  --color-ink: oklch(17% 0.01 72); --color-ink-2: oklch(30% 0.03 72); --color-light: oklch(96% 0.012 72);
-  --color-black: #000; --color-white: #fff; --color-key: #2b2b2b; --color-quiet: #a3a3a3; --color-picked: #474747;
-  --color-video: #ef5a33; --color-music: #45a046;
-  --font: "Encode Sans", "Avenir Next", ui-sans-serif, sans-serif;
-  --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
-  --gutter: clamp(16px, 5vw, 64px); --bezel: 12px;
-  --ease: cubic-bezier(.16, 1, .3, 1);
+  --paper: #f3f6f2; --ink: #17352a; --fir: #1b4534; --mist: #dfe9df; --sage: #8fb59f; --deep: #5c8f78; --pale: #c8dccb; --bezel: #101312;
+  --button: #1f5a41; --on-button: #f3f6f2; --button-over: #17452f; --start: #f3f6f2; --on-start: #17352a;
+  --body: "Albert Sans", "Avenir Next", ui-sans-serif, sans-serif; --display: "Newsreader", "Iowan Old Style", serif;
+  --color-black: #000; --color-white: #fff; --color-key: #2b2b2b; --color-quiet: #a3a3a3; --color-picked: #474747; --color-amber: #ffb033; --color-video: #e8634a; --color-music: #3fa37c;
+  --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --gutter: clamp(20px, 5vw, 64px); --ease: cubic-bezier(.16, 1, .3, 1);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--color-black); color: var(--color-light); font: 450 1.0625rem/1.55 var(--font); font-synthesis: none; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--body); font-synthesis: none; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ol, dl, dd { margin: 0; padding: 0; }
-h2 { font-weight: 850; font-stretch: 125%; font-size: clamp(2rem, 4.6vw, 4rem); line-height: 1; letter-spacing: -.03em; text-wrap: balance; overflow-wrap: break-word; }
-p { text-wrap: pretty; max-width: 58ch; }
-a { color: inherit; text-underline-offset: .18em; }
+h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; }
+p { text-wrap: pretty; max-width: 62ch; }
+p + p { margin-top: var(--space-md); }
 svg { display: block; fill: currentColor; }
+small { display: block; margin-top: var(--space-sm); font-size: .9375rem; }
 button { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+a { color: inherit; text-underline-offset: .18em; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-
-/* Every section is a screen: its own wallpaper under the black edge of the MacBook. */
-.screen { position: relative; border-top: var(--bezel) solid var(--color-black); background: var(--wall); color: var(--color-ink); }
-.in { width: 100%; max-width: 1312px; margin: 0 auto; padding: 0 var(--gutter); }
-.cta { display: inline-flex; align-items: center; min-height: 56px; padding: 0 var(--space-lg); border-radius: 16px; background: var(--color-ink); color: var(--color-light); font-weight: 700; font-size: 1.125rem; text-decoration: none; white-space: nowrap; }
-.cta:hover { background: var(--color-ink-2); }
-.cta:active { transform: translateY(1px); }
-.cta:focus-visible { outline-color: var(--color-ink); }
-
-/* First screen */
-.first { --wall: var(--color-amber); min-height: min(100svh, 860px); display: flex; flex-direction: column; }
-.hint { margin: var(--space-sm) auto 0; font-size: .8125rem; font-weight: 500; text-align: center; }
-.bar { display: flex; justify-content: space-between; align-items: center; height: 56px; font-weight: 700; }
-.bar a { text-decoration: none; display: flex; align-items: center; gap: var(--space-xs); min-height: 44px; }
-.bar a:hover { text-decoration: underline; }
-.first .hang { position: absolute; top: 0; left: 50%; translate: -50%; zoom: 1.2; }
-.first .in:last-child { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 236px; padding-bottom: var(--space-xl); }
-.loud { --big: min(9.6vw, 8.5rem); display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(var(--big) * 1.95); margin-left: -.03em; letter-spacing: -.03em; line-height: .96; font-weight: 400; }
-.loud span { display: block; white-space: nowrap; font-size: calc(var(--big) * (var(--low, .3) + (1 - var(--low, .3)) * var(--v))); font-variation-settings: "wght" calc(200 + 700 * var(--v)), "wdth" calc(75 + 50 * var(--v)); }
-.pitch { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg) var(--space-2xl); margin-top: var(--space-xl); }
-.pitch p { font-size: 1.25rem; line-height: 1.4; font-weight: 500; max-width: 34ch; }
-.pitch div { text-align: right; }
-.pitch small { display: block; margin-top: var(--space-xs); font-size: .9375rem; }
+.in { max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter); }
+.nav { display: flex; justify-content: space-between; align-items: center; min-height: 64px; font-weight: 600; }
+.nav a { display: flex; align-items: center; gap: var(--space-xs); min-height: 44px; text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+.cta { display: inline-flex; align-items: center; min-height: 52px; padding: 0 var(--space-lg); border-radius: 12px; background: var(--button); color: var(--on-button); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.cta:hover { background: var(--button-over); }
+.cta:active, .keys button:active { transform: translateY(1px); }
+dt, h3 { font-weight: 600; font-size: 1.25rem; line-height: 1.3; }
+dd, h3 + p { margin-top: var(--space-xs); }
+.keys { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-lg); }
+.keys button { min-height: 48px; padding: 0 var(--space-md); border: 1.5px solid transparent; border-radius: 12px; font-weight: 600; }
+.keys button:hover, .keys [aria-pressed=true] { border-color: currentColor; }
+.keys #start { background: var(--start); color: var(--on-start); }
+.giant { display: flex; align-items: center; justify-content: space-between; width: 308px; height: 32px; padding: 0 20px; margin: 0 auto; border-radius: 0 0 10px 10px; background: var(--color-black); color: var(--color-amber); }
+.giant svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 4; transform: rotate(-90deg); }
+.giant circle { stroke-dasharray: var(--left, 1.01) 1; }
+.giant output { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.steps { list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; }
+.hang .notch { margin: 0 auto; }
+.track small { margin: 0; }
 
 /* The notch, at the sizes of the app */
 .notch { --w: 90px; position: relative; width: 380px; max-width: 100%; background: var(--color-black); color: var(--color-white); font-size: 13px; line-height: 1.25; font-weight: 600; user-select: none; -webkit-user-select: none;
@@ -101,141 +97,62 @@ button { border: 0; padding: 0; background: none; color: inherit; font: inherit;
 .under [aria-pressed=true] { color: var(--color-white); }
 .under span { margin-left: auto; }
 
-/* The closed notch, as wide as the page */
-.timer { --wall: var(--color-coral); padding-bottom: var(--space-3xl); }
-.giant { display: flex; align-items: center; justify-content: space-between; height: clamp(104px, 20vw, 260px); padding: 0 clamp(20px, 5vw, 72px); border-radius: 0 0 clamp(28px, 5vw, 72px) clamp(28px, 5vw, 72px); background: var(--color-black); color: var(--color-amber); }
-.giant svg { width: clamp(44px, 9vw, 116px); height: auto; fill: none; stroke: currentColor; stroke-width: 3; transform: rotate(-90deg); }
-.giant circle { stroke-dasharray: var(--left, 1) 1; }
-.giant output { font-size: clamp(3.25rem, 13vw, 10.5rem); line-height: 1; font-weight: 700; font-stretch: 75%; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.beside { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl) var(--space-2xl); align-items: end; margin-top: var(--space-2xl); }
-.keys { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-lg); }
-.keys button { min-width: 64px; min-height: 56px; padding: 0 var(--space-md); border: 2px solid transparent; border-radius: 16px; font-weight: 700; font-size: 1.125rem; }
-.keys [aria-pressed=true], .keys button:hover { border-color: var(--color-ink); }
-.keys #start { background: var(--color-ink); color: var(--color-light); }
-.keys #start:hover { background: var(--color-ink-2); }
-.keys button:active { transform: translateY(1px); }
 
-/* Where to click */
-.map { --wall: var(--color-mint); padding-bottom: var(--space-3xl); }
-.map .in { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); max-width: 1440px; }
-.map .notch { zoom: 1.8; margin-top: -1px; grid-column: 2; grid-row: 1; }
-.map h2 { grid-column: 1 / -1; margin-top: var(--space-2xl); text-align: center; }
-.spot { position: relative; } .spot + .spot { grid-column: 3; grid-row: 1; }
-.spot p { position: absolute; left: 0; right: 0; top: var(--y); padding-top: var(--space-xs); border-top: 2px solid var(--color-ink); line-height: 1.35; }
-.spot p { padding-right: var(--space-lg); } .spot + .spot p { padding: var(--space-xs) 0 0 var(--space-lg); }
-
-/* Five words */
-.install { --wall: var(--color-amber); padding: var(--space-3xl) 0; }
-.words { list-style: none; margin: var(--space-2xl) 0; display: grid; gap: var(--space-xl); }
-.words li { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: var(--space-xs) var(--space-xl); align-items: center; }
-.words b { font-weight: 250; font-stretch: 80%; font-size: clamp(2.25rem, 5.4vw, 4.75rem); line-height: 1; letter-spacing: -.03em; }
-.words li:nth-child(3) b { font-weight: 900; font-stretch: 100%; }
-.install .in > p { max-width: 64ch; }
-
-/* Players */
-.players { background: var(--color-black); color: var(--color-light); padding: var(--space-3xl) 0; }
-.players .in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); }
-.players h2 { margin-bottom: var(--space-lg); }
-.players div + div h2 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.1; }
-.players p + p { margin-top: var(--space-md); }
-.players strong { font-weight: 700; color: var(--color-amber); }
-
-.last { --wall: var(--color-coral); padding: var(--space-3xl) 0; }
-.last .in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl) var(--space-2xl); align-items: start; }
-.last h2 { font-size: clamp(2.5rem, 7vw, 6rem); }
-.last p + p { margin-top: var(--space-md); }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.025em; }
+h1 { font-size: clamp(2.5rem, 5.6vw, 4.75rem); line-height: 1.02; }
+h2 { font-size: clamp(2rem, 3.8vw, 3.25rem); line-height: 1.08; }
+dt, h3 { font-family: var(--display); font-weight: 500; font-size: 1.5rem; line-height: 1.2; }
+.top { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-lg) var(--space-2xl); align-items: end; margin: var(--space-lg) 0 var(--space-xl); }
+.top p { margin-bottom: var(--space-md); }
+.mac { border: solid var(--bezel); border-width: 14px 14px 0; border-radius: 28px 28px 0 0; overflow: hidden; background: linear-gradient(165deg, var(--pale), var(--sage) 60%, var(--deep)); }
+.hero .mac { height: 372px; }
+.hero .hang { zoom: 1.25; }
+.feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg) var(--space-xl); padding: var(--space-xl) 0 var(--space-3xl); border-top: 1px solid var(--ink); }
+.timer { background: var(--fir); color: var(--paper); }
+.timer .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl) var(--space-2xl); align-items: end; }
+.timer .say { padding: var(--space-3xl) 0; }
+.timer h2 { margin-bottom: var(--space-md); }
+.timer .mac { height: 340px; }
+.timer .giant { zoom: 1.5; }
+.where { padding: var(--space-3xl) 0; }
+.where ul { list-style: none; margin: var(--space-xl) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl) var(--space-2xl); }
+.where li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--space-md); align-items: start; }
+.where li > span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: var(--color-black); color: var(--color-white); }
+.with { background: var(--mist); padding: var(--space-3xl) 0; }
+.with .in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-xl) var(--space-2xl); }
+.with h2 { margin-bottom: var(--space-md); }
+.install { padding: var(--space-3xl) 0; }
+.install .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); }
+.steps { display: contents; }
+.steps img { display: block; width: auto; max-width: 100%; height: auto; max-height: 260px; margin-top: var(--space-md); border-radius: 12px; }
+.steps li { display: grid; grid-template-columns: 64px minmax(0, 1fr); }
+.steps li::before { content: counter(s); font: 300 3.5rem/.8 var(--display); color: var(--button); }
+.last { background: var(--fir); color: var(--paper); padding: var(--space-3xl) 0; --button: var(--start); --on-button: var(--on-start); --button-over: var(--pale); }
+.last .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl) var(--space-2xl); }
 .last .cta { margin-top: var(--space-xl); }
-
-@media (max-width: 900px) {
-  .first { min-height: 0; }
-  .first .hang { position: static; translate: none; zoom: 1; padding: 0 var(--space-xs); } .first .notch { margin: 0 auto; }
-  .loud { --low: .5; }
-  .bar { order: 1; margin-top: var(--space-sm); }
-  .first .in:last-child { order: 2; padding-top: var(--space-sm); }
-  .pitch { flex-direction: column; align-items: flex-start; margin-top: var(--space-lg); }
-  .pitch div { text-align: left; }
-  .beside, .players .in, .last .in, .words li { grid-template-columns: minmax(0, 1fr); }
-  .timer, .map { padding-bottom: var(--space-2xl); } .install, .players, .last { padding: var(--space-2xl) 0; }
-  .beside { margin-top: var(--space-xl); }
-  .map .in { display: flex; flex-direction: column; align-items: stretch; }
-  .map .notch { zoom: 1; order: 0; margin: 0 auto; } .map h2 { order: 1; text-align: left; margin-top: var(--space-xl); }
-  .spot { order: 2; margin-top: var(--space-md); display: grid; gap: var(--space-md); }
-  .spot p, .spot + .spot p { position: static; padding: var(--space-xs) 0 0; }
+@media (max-width: 860px) {
+  .top, .feats, .timer .in, .where ul, .with .in, .install .in, .last .in { grid-template-columns: minmax(0, 1fr); }
+  .feats { padding-bottom: var(--space-2xl); } .where, .with, .install, .last { padding: var(--space-2xl) 0; }
+  .timer .say { padding: var(--space-2xl) 0 0; } .timer .mac { height: 220px; } .timer .giant { zoom: 1; max-width: 100%; }
+  .mac { border-width: 10px 10px 0; } .hero .mac { height: 300px; } .hero .hang { zoom: 1; padding: 0 6px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .notch, .notch * { transition: none !important; } }
 </style>
 </head>
 <body>
-<header class="screen first">
-  <div class="hang"><p class="hint">Fais glisser une barre, le titre suit. La démo est muette.</p></div>
-  <nav class="in bar" aria-label="Page"><a href="#haut" id="haut"><img src="icone.png" width="36" height="36" alt="">Encoche</a><a href="#installer">Installer</a></nav>
-  <div class="in">
-    <h1 class="loud"><span style="--v: .2">Moins de vidéo,</span> <span style="--v: .9">plus de musique.</span></h1>
-    <div class="pitch">
-      <p>Encoche donne à chaque app son volume, dans l’encoche de ton MacBook.</p>
-      <div><a class="cta" href="Encoche.zip" download>Télécharger Encoche</a><small>Puce Apple, macOS 14.2 minimum</small></div>
-    </div>
-  </div>
-</header>
-
+<header class="hero" id="haut"><div class="in">
+  <nav class="nav" aria-label="Page"><a href="#haut"><img src="icone.png" width="36" height="36" alt="">Encoche</a><a href="#installer">Installer</a></nav>
+  <div class="top"><h1>Baisse la vidéo, garde la musique</h1><div><p>Encoche règle chaque app depuis l’encoche de ton MacBook.</p><a class="cta" href="Encoche.zip" download>Télécharger Encoche</a><small>Puce Apple, macOS 14.2 minimum</small></div></div>
+  <div class="mac"><div class="hang"></div></div>
+  <dl class="feats"><div><dt>Le volume de chaque app</dt><dd>Une barre par app. Baisse une vidéo sans toucher à la musique.</dd></div><div><dt>Ce qui joue</dt><dd>Pause, morceau suivant ou précédent, sans chercher la fenêtre.</dd></div><div><dt>Chrono et minuteur</dt><dd>Le temps reste affiché à côté de la caméra.</dd></div></dl>
+</div></header>
 <main>
-  <section class="screen timer">
-    <div class="in">
-      <div class="giant"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" pathLength="1"/></svg><output aria-live="off">25:00</output></div>
-      <div class="beside">
-        <h2>Le temps s’affiche autour de la caméra</h2>
-        <div>
-          <p>Lance un minuteur et oublie-le. Il sonne trois fois à la fin. Le chrono compte aussi les tours.</p>
-          <div class="keys"><button type="button" data-minutes="5">5 min</button><button type="button" data-minutes="10">10 min</button><button type="button" data-minutes="25" aria-pressed="true">25 min</button><button type="button" id="start">Démarrer</button></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="screen map">
-    <div class="in">
-      <div class="spot"><p style="--y: 28px">Tout en haut, un clic ouvre le chrono et le minuteur.</p><p style="--y: 222px">L’icône montre ce que joue l’app. Reclique pour y aller.</p></div>
-      <div class="spot"><p style="--y: 105px">Pause, morceau suivant ou précédent.</p><p style="--y: 222px">Le haut-parleur coupe une seule app.</p></div>
-      <h2>Quatre endroits où cliquer</h2>
-    </div>
-  </section>
-
-  <section class="screen install" id="installer">
-    <div class="in">
-      <h2>Cinq mots à trouver pour l’installer</h2>
-      <ol class="words">
-        <li><b>Applications</b><p>Ouvre <a href="Encoche.zip" download>Encoche.zip</a> et glisse l’app dans ce dossier.</p></li>
-        <li><b>Terminé</b><p>macOS refuse la première ouverture. Clique là, surtout pas sur la corbeille. En anglais, <span lang="en">Done</span>.</p></li>
-        <li><b>Ouvrir quand même</b><p>Dans Réglages Système, Confidentialité et sécurité, tout en bas. En anglais, <span lang="en">Open Anyway</span>.</p></li>
-        <li><b>Autoriser</b><p>Passe la souris sur l’encoche et accepte l’accès au son. Sans lui, pas de volume par app. macOS demande aussi le contrôle de Spotify et Brave.</p></li>
-        <li><b>Ouverture</b><p>Dans Réglages Système, Général. Ajoute Encoche pour la retrouver à chaque démarrage.</p></li>
-      </ol>
-      <p>Pour qu’Apple vérifie une app, il faut un compte à 99 $ par an. Je n’en ai pas, d’où ce refus. Apple déconseille d’ouvrir ce genre d’app, alors ne le fais que si tu me fais confiance.</p>
-    </div>
-  </section>
-
-  <section class="players">
-    <div class="in">
-      <div><h2>Spotify baisse aussi sur l’enceinte</h2><p>La barre règle le volume de Spotify lui-même. Je l’ai testé avec un Google Home.</p></div>
-      <div><h2>Brave demande un réglage risqué</h2>
-        <p>Il sert à mettre Brave en pause quand Spotify a joué en dernier. Il est dans View, Developer, <span lang="en">Allow JavaScript from Apple Events</span>.</p>
-        <p><strong>Toute app autorisée à contrôler Brave pourra alors lire tes pages et agir sur tes comptes connectés.</strong> Dans le doute, n’y touche pas. Le reste marche sans.</p></div>
-    </div>
-  </section>
-
-  <section class="screen last">
-    <div class="in">
-      <h2>Testée sur un seul Mac, le mien</h2>
-      <div>
-        <p>C’est un MacBook Air M2, sous macOS 26.5. Sur un Mac sans encoche, l’app en dessine une petite, mais je n’ai pas pu l’essayer.</p>
-        <p>Encoche utilise des fonctions qu’Apple ne documente pas. Une mise à jour de macOS peut la casser.</p>
-        <p>Le son n’est ni enregistré ni envoyé. Pour enlever l’app, quitte-la depuis son icône en haut de l’écran, puis mets-la à la corbeille.</p>
-        <a class="cta" href="Encoche.zip" download>Télécharger Encoche</a>
-      </div>
-    </div>
-  </section>
+  <section class="timer"><div class="in"><div class="say"><h2>Le minuteur reste à côté de la caméra</h2><p>Lance-le et passe à autre chose. Il sonne trois fois à la fin. Le chrono, lui, compte aussi les tours.</p><div class="keys"><button type="button" data-minutes="5">5 min</button><button type="button" data-minutes="10">10 min</button><button type="button" data-minutes="25" aria-pressed="true">25 min</button><button type="button" id="start">Démarrer</button></div></div><div class="mac"><div class="giant"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" pathLength="1"/></svg><output aria-live="off">25:00</output></div></div></div></section>
+  <section class="where"><div class="in"><h2>Quatre endroits où cliquer</h2><ul><li><span><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M6 0h4v1.6H6zm2 2.6a6.4 6.4 0 1 0 0 12.8A6.4 6.4 0 0 0 8 2.6zm0 1.6a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6zm-.8 1.3h1.6v4.3H7.2z"/></svg></span><div><h3>Tout en haut</h3><p>Un clic ouvre le chrono et le minuteur.</p></div></li><li><span><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h3.6v14H3zM9.4 1H13v14H9.4z"/></svg></span><div><h3>Les commandes</h3><p>Pause, morceau suivant ou précédent.</p></div></li><li><span><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M5 0h9v11.2a2.6 2.6 0 1 1-1.8-2.5V3.6H6.8v9.6A2.6 2.6 0 1 1 5 10.7z"/></svg></span><div><h3>L’icône d’une app</h3><p>Elle montre ce que l’app joue. Reclique pour y aller.</p></div></li><li><span><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M1 5.5h3L8 2v12l-4-3.5H1zM10 4.600a4.500 4.500 0 0 1 0 6.800zM11.500 2.500a7 7 0 0 1 0 11v-1.800a5.500 5.500 0 0 0 0-7.400z"/></svg></span><div><h3>Le haut-parleur</h3><p>Il coupe cette app, et elle seule.</p></div></li></ul></div></section>
+  <section class="with"><div class="in"><div><h2>Spotify baisse aussi sur l’enceinte</h2><p>La barre règle le volume de Spotify lui-même. Je l’ai testé avec un Google Home.</p></div><div class="risk"><h3>Brave demande un réglage risqué</h3><p>Il sert à mettre Brave en pause quand Spotify a joué en dernier. Il est dans View, Developer, <span lang="en">Allow JavaScript from Apple Events</span>.</p><p><strong>Toute app autorisée à contrôler Brave pourra alors lire tes pages et agir sur tes comptes connectés.</strong> Dans le doute, n’y touche pas. Le reste marche sans.</p></div></div></section>
+  <section class="install" id="installer"><div class="in"><h2>Cinq étapes, car macOS va résister</h2><ol class="steps" role="list"><li><div><h3>Télécharge l’app</h3><p>Ouvre <a href="Encoche.zip" download>Encoche.zip</a> et glisse Encoche dans le dossier Applications.</p></div></li><li><div><h3>Clique sur « Terminé »</h3><p>macOS bloque l’app, car Apple ne l’a pas vérifiée. Ne choisis pas la corbeille.</p><img src="blocage.png" width="517" height="466" loading="lazy" alt="Message de macOS en anglais, “Bords” Not Opened. Le bouton Done, à gauche, est entouré en jaune."><small>Capture faite avec Bords, mon autre app. Done veut dire « Terminé ».</small></div></li><li><div><h3>Clique sur « Ouvrir quand même »</h3><p>Dans Réglages Système, Confidentialité et sécurité, tout en bas, puis tape ton mot de passe. Si le bouton a disparu, rouvre Encoche.</p><img src="autoriser.png" width="952" height="346" loading="lazy" alt="Réglages de sécurité en anglais, “Bords” was blocked to protect your Mac. Le bouton Open Anyway, à droite, est entouré en jaune."><small>Open Anyway veut dire « Ouvrir quand même ».</small></div></li><li><div><h3>Autorise l’accès au son</h3><p>Passe la souris sur l’encoche et accepte. Sans cet accès, pas de volume par app. macOS demande aussi le contrôle de Spotify et Brave.</p></div></li><li><div><h3>Garde-la au démarrage</h3><p>Dans Réglages Système, Général, Ouverture, ajoute Encoche.</p></div></li></ol></div></section>
+  <section class="last"><div class="in"><h2>Testée sur un seul Mac, le mien</h2><div><p>C’est un MacBook Air M2, sous macOS 26.5. Sur un Mac sans encoche, l’app en dessine une petite, mais je n’ai pas pu l’essayer.</p><p>Encoche utilise des fonctions qu’Apple ne documente pas. Une mise à jour de macOS peut la casser.</p><p>Le son n’est ni enregistré ni envoyé. Pour enlever l’app, quitte-la depuis son icône en haut de l’écran, puis mets-la à la corbeille.</p><a class="cta" href="Encoche.zip" download>Télécharger Encoche</a></div></div></section>
 </main>
-
 <template id="island">
   <div class="notch" role="group" aria-label="Encoche, démonstration sans son">
     <button type="button" class="strip"><span class="wide"><i></i><b></b></span><span class="shut" aria-hidden="true"><i></i><b></b></span></button>
@@ -252,7 +169,6 @@ button { border: 0; padding: 0; background: none; color: inherit; font: inherit;
     </div>
   </div>
 </template>
-
 <script>
 const $ = (s, root = document) => root.querySelector(s), $$ = (s, root = document) => [...root.querySelectorAll(s)]
 const shapes = {
@@ -281,8 +197,8 @@ const reset = c => { c.from = c.kept = 0; c.laps = [] }
 let done = false
 const notches = []
 
-function island(parent, before, { always, onlevel } = {}) {
-  parent.insertBefore($('#island').content.cloneNode(true), before)
+function island(parent) {
+  parent.append($('#island').content.cloneNode(true))
   const root = $('.notch', parent), strip = $('.strip', root), page = $('.page', root)
   const apps = [
     { name: 'Vidéo', icon: 'film', color: 'var(--color-video)', level: 20, title: 'Une vidéo', by: 'Navigateur', at: 650, length: 1482, plays: true },
@@ -304,7 +220,7 @@ function island(parent, before, { always, onlevel } = {}) {
     for (const app of apps) app.pick.setAttribute('aria-pressed', app === shown)
     tick()
   }
-  apps.forEach((app, i) => {
+  apps.forEach(app => {
     const row = document.createElement('div')
     row.className = 'fader'
     row.style.setProperty('--app', app.color)
@@ -312,7 +228,7 @@ function island(parent, before, { always, onlevel } = {}) {
     const [pick, range, mute] = row.children
     let kept = app.level, settle, frame
     draw(pick.firstChild, app.icon, '', 15)
-    const set = v => { range.value = v; row.style.setProperty('--v', v / 100); onlevel?.(i, v / 100) }
+    const set = v => { range.value = v; row.style.setProperty('--v', v / 100) }
     const speaker = () => { draw(mute, +range.value ? 'loud' : 'mute', `${+range.value ? 'Couper' : 'Rétablir'} ${app.name}`); mute.classList.toggle('off', !+range.value) }
     const glide = to => {
       cancelAnimationFrame(frame); clearTimeout(settle)
@@ -373,14 +289,11 @@ function island(parent, before, { always, onlevel } = {}) {
   strip.onclick = () => root.classList.contains('open') ? turn($('.clocks', root).hidden) : open(true)
   turn(false); track(); clocks()
   page.inert = true
-  if (always) open(true)
-  else {
-    root.onpointerenter = e => { if (e.pointerType === 'mouse') { clearTimeout(wait); wait = setTimeout(open, 120, true) } }
-    root.onpointerleave = e => { if (e.pointerType === 'mouse') { clearTimeout(wait); wait = setTimeout(open, 300, false) } }
-    strip.onfocus = () => { if (strip.matches(':focus-visible')) open(true) }
-    root.onkeydown = e => { if (e.key === 'Escape') { strip.focus(); open(false) } }
-    wait = setTimeout(open, 350, true)
-  }
+  root.onpointerenter = e => { if (e.pointerType === 'mouse') { clearTimeout(wait); wait = setTimeout(open, 120, true) } }
+  root.onpointerleave = e => { if (e.pointerType === 'mouse') { clearTimeout(wait); wait = setTimeout(open, 300, false) } }
+  strip.onfocus = () => { if (strip.matches(':focus-visible')) open(true) }
+  root.onkeydown = e => { if (e.key === 'Escape') { strip.focus(); open(false) } }
+  wait = setTimeout(open, 350, true)
   notches.push({ tick, clocks })
 }
 
@@ -399,9 +312,7 @@ function time() {
 for (const k of keys) k.onclick = () => { reset(timer); done = false; timer.total = k.dataset.minutes * 60; refresh() }
 start.onclick = () => { toggle(timer); refresh() }
 
-const lines = $$('.loud span')
-island($('.hang'), $('.hint'), { onlevel: (i, v) => lines[i].style.setProperty('--v', v) })
-island($('.map .in'), $('.map h2'), { always: true })
+island($('.hang'))
 refresh()
 setInterval(() => {
   if (timer.from && !left()) { reset(timer); done = true; refresh() }
